@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "install": "npm install --arch=x64 --platform=linux sharp"
+    "lint": "next lint"
   },
   "dependencies": {
     "@clerk/nextjs": "^4.25.4",
