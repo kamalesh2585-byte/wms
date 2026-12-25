@@ -48,10 +48,26 @@ const OccupancyProgress = () => {
 
   const occupiedSpots = totalCount;
 
+  const zoneUtilization = [68, 81, 54, 23];
+  const demoPercentage =
+    zoneUtilization.reduce((sum, utilization) => sum + utilization, 0) /
+    zoneUtilization.length;
+  const backendDisabled =
+    process.env.NEXT_PUBLIC_SUPABASE_DATA_ENABLED === "false";
   const percentageOccupied =
     TOTAL_SPOTS_IN_WAREHOUSE > 0
       ? (occupiedSpots / TOTAL_SPOTS_IN_WAREHOUSE) * 100
-      : 0;
+      : backendDisabled
+        ? demoPercentage
+        : 0;
+  const demoTotalPositions = 1842;
+  const demoOccupiedPositions = Math.round(
+    demoTotalPositions * (demoPercentage / 100)
+  );
+  const displayedOccupiedPositions =
+    TOTAL_SPOTS_IN_WAREHOUSE > 0 ? occupiedSpots : demoOccupiedPositions;
+  const displayedTotalPositions =
+    TOTAL_SPOTS_IN_WAREHOUSE > 0 ? TOTAL_SPOTS_IN_WAREHOUSE : demoTotalPositions;
 
   return (
     <div className="occupancy-panel">
@@ -70,15 +86,19 @@ const OccupancyProgress = () => {
           </div>
         </div>
         <div className="occupancy-zones">
-          <div><span>A · Ambient</span><strong>68%</strong></div>
-          <div><span>B · Chilled</span><strong>81%</strong></div>
-          <div><span>C · Staging</span><strong>54%</strong></div>
-          <div><span>D · Holds</span><strong>23%</strong></div>
+          {["A · Ambient", "B · Chilled", "C · Staging", "D · Holds"].map(
+            (zone, index) => (
+              <div key={zone}>
+                <span>{zone}</span>
+                <strong>{zoneUtilization[index]}%</strong>
+              </div>
+            )
+          )}
         </div>
       </div>
       <footer className="occupancy-footer">
-        <span><strong>{occupiedSpots}</strong> occupied positions</span>
-        <span><strong>{TOTAL_SPOTS_IN_WAREHOUSE}</strong> total positions</span>
+        <span><strong>{displayedOccupiedPositions}</strong> occupied positions</span>
+        <span><strong>{displayedTotalPositions}</strong> total positions</span>
       </footer>
     </div>
   );

@@ -5,6 +5,11 @@ function WeatherComponent({ apiKey, city }) {
   const [weatherData, setWeatherData] = useState(null);
 
   useEffect(() => {
+    if (!apiKey) {
+      setWeatherData(null);
+      return;
+    }
+
     axios
       .get(
         `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}`
@@ -18,7 +23,11 @@ function WeatherComponent({ apiKey, city }) {
   }, [apiKey, city]);
 
   if (!weatherData) {
-    return <div>Loading...</div>;
+    return (
+      <div className="rounded border border-slate-200 bg-white px-3 py-2 text-xs text-slate-500">
+        Weather unavailable
+      </div>
+    );
   }
 
   const { main, weather } = weatherData;
@@ -36,7 +45,7 @@ function WeatherComponent({ apiKey, city }) {
           <img
             width="auto"
             className=""
-            src={`http://openweathermap.org/img/wn/${weatherIcon}.png`}
+            src={`https://openweathermap.org/img/wn/${weatherIcon}.png`}
             alt="Weather Icon"
           />
           <p className="text-center text-sm">

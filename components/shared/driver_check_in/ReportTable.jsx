@@ -152,9 +152,9 @@ const ReportTable = () => {
         console.error(error);
       } else {
         // Extract the dock door options from the data and set the state
-        if (data.length === 1) {
+        if (Array.isArray(data) && data.length === 1) {
           console.log("data", data);
-          const dockDoorOptions = data[0].config.dockDoors.map(
+          const dockDoorOptions = (data[0]?.config?.dockDoors || []).map(
             (dockDoor) => dockDoor.name
           );
 
@@ -179,7 +179,7 @@ const ReportTable = () => {
         console.error(error);
       } else {
         // Extract the employee names from the data and set the state
-        const employeeNames = data.map((employee) => employee.name);
+        const employeeNames = (data || []).map((employee) => employee.name);
         setOperators(employeeNames);
       }
     } catch (error) {

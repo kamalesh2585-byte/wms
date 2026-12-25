@@ -1,7 +1,6 @@
 const path = require("path");
 const XLSX = require("xlsx");
-import zlib from "zlib";
-import compression from "compression";
+import zlib from "node:zlib";
 
 export const config = {
   api: {

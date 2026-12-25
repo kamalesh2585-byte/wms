@@ -45,7 +45,12 @@ const ProductionTable = ({
   const fakeDate = new Date(2023, 7, 29);
 
   useEffect(() => {
-    const updatedUnitsThisHour = { ...unitsThisHour };
+    const updatedUnitsThisHour = {
+      timelineA: { ...unitsThisHour.timelineA },
+      timelineB: { ...unitsThisHour.timelineB },
+      timelineC: { ...unitsThisHour.timelineC },
+      timelineD: { ...unitsThisHour.timelineD },
+    };
 
     // Initialize the total quantity for each timeline
     const totalQtyByTimeline = {
@@ -120,8 +125,15 @@ const ProductionTable = ({
         totalQtyByTimeline[timelineKey];
     });
 
-    setUnitsThisHour(updatedUnitsThisHour);
-  }, [dateAndTimeline, currentHour]);
+    setUnitsThisHour((previous) => {
+      const changed =
+        ["timelineA", "timelineB", "timelineC", "timelineD"].some(
+          (key) =>
+            JSON.stringify(previous[key]) !== JSON.stringify(updatedUnitsThisHour[key])
+        );
+      return changed ? updatedUnitsThisHour : previous;
+    });
+  }, [dateAndTimeline, timelineA, timelineB, timelineC, currentHour]);
 
   const tables = [dateAndTimeline, timelineA, timelineB, timelineC];
   return (

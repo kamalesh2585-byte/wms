@@ -207,9 +207,9 @@ const Orders = () => {
         console.error(error);
       } else {
         // Extract the dock door options from the data and set the state
-        if (data.length === 1) {
+        if (Array.isArray(data) && data.length === 1) {
           console.log("data", data);
-          const dockDoorOptions = data[0].config.dockDoors.map(
+          const dockDoorOptions = (data[0]?.config?.dockDoors || []).map(
             (dockDoor) => dockDoor.name
           );
 
@@ -228,7 +228,7 @@ const Orders = () => {
         console.error(error);
       } else {
         // Extract the employee names from the data and set the state
-        const employeeNames = data.map((employee) => employee.name);
+        const employeeNames = (data || []).map((employee) => employee.name);
         setOperators(employeeNames);
       }
     } catch (error) {
@@ -388,27 +388,27 @@ const Orders = () => {
         <div className="table-container h-80 overflow-y-auto mt-1">
           <table className="rounded-lg overflow-hidden text-sm w-full">
             <colgroup>
-              <col style={{ width: "60px" }} />{" "}
+              <col style={{ width: "60px" }} />
               {/* Adjust the width as needed */}
-              <col style={{ width: "120spx" }} />{" "}
+              <col style={{ width: "120px" }} />
               {/* Adjust the width as needed */}
-              <col style={{ width: "100px" }} />{" "}
+              <col style={{ width: "100px" }} />
               {/* Adjust the width as needed */}
-              <col style={{ width: "100px" }} />{" "}
+              <col style={{ width: "100px" }} />
               {/* Adjust the width as needed */}
-              <col style={{ width: "100px" }} />{" "}
+              <col style={{ width: "100px" }} />
               {/* Adjust the width as needed */}
-              <col style={{ width: "100px" }} />{" "}
+              <col style={{ width: "100px" }} />
               {/* Adjust the width as needed */}
-              <col style={{ width: "100px" }} />{" "}
+              <col style={{ width: "100px" }} />
               {/* Adjust the width as needed */}
-              <col style={{ width: "120px" }} />{" "}
+              <col style={{ width: "120px" }} />
               {/* Adjust the width as needed */}
-              <col style={{ width: "160px" }} />{" "}
+              <col style={{ width: "160px" }} />
               {/* Adjust the width as needed */}
-              <col style={{ width: "160px" }} />{" "}
+              <col style={{ width: "160px" }} />
               {/* Adjust the width as needed */}
-              <col style={{ width: "160px" }} />{" "}
+              <col style={{ width: "160px" }} />
               {/* Adjust the width as needed */}
             </colgroup>
             <thead className="bg-gray-800 text-white">
