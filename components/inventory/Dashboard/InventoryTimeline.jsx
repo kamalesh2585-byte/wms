@@ -18,7 +18,9 @@ const InventoryTimeline = ({ loaded, setLoaded }) => {
           console.error(error);
         } else {
           setActivity(data);
-          setLoaded(loaded + 1);
+          if (typeof setLoaded === "function") {
+            setLoaded((loaded || 0) + 1);
+          }
         }
       } catch (error) {
         console.error(error);

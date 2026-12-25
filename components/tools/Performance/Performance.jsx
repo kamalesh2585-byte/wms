@@ -24,16 +24,14 @@ const Performance = () => {
         setCalledAxios(true);
         setLoading(true);
 
-        let result = await axios.get(
-          process.env.NEXT_PUBLIC_ENVIRONMENT === "development"
-            ? `/api/excel/excel`
-            : `https://tecvex.com/api/excel`
-        );
+        let result = await axios.get("/api/excel/excel");
 
-        if (result) {
-          console.log("result: ", result);
+        if (result?.data) {
+          const records = Array.isArray(result.data)
+            ? result.data
+            : result.data.data || [];
           setLoading(false);
-          const filteredData = result.data.filter(
+          const filteredData = records.filter(
             (item) => !IGNORED_USERS.includes(item.user)
           );
           setData(filteredData);
@@ -51,6 +49,10 @@ const Performance = () => {
         }
       } catch (error) {
         console.error("Error fetching data: ", error);
+        setLoading(false);
+        setDataFinallyLoaded(false);
+        setData([]);
+        setUserObject({});
       }
     };
 

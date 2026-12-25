@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from "uuid";
 import { supabase } from "../../supabase";
 import ReceivingToolbar from "./ReceivingToolbar";
 import OrderModal from "./OrderModal";
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "@clerk/nextjs";
 import DeleteConfirmationModal from "./ConfirmationModal";
 import { InternetModule } from "@faker-js/faker";
 

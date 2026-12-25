@@ -2,6 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f2f4f3;
+  font-family: var(--font-interface), "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  letter-spacing: -.025em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
 .chart-container {
     display: flex;
     flex-direction: column;

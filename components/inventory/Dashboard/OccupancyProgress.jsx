@@ -30,10 +30,10 @@ const OccupancyProgress = () => {
         .select("*")
         .eq("id", 1);
 
-      if (data) {
+      if (data?.[0]?.config?.TOTAL_SPOTS_IN_WAREHOUSE) {
         setTotalSpotsInWarehouse(data[0].config.TOTAL_SPOTS_IN_WAREHOUSE);
       } else {
-        setTotalCount(0);
+        setTotalSpotsInWarehouse(0);
       }
     } catch (error) {
       console.error("Error getting total row count:", error);
@@ -48,38 +48,38 @@ const OccupancyProgress = () => {
 
   const occupiedSpots = totalCount;
 
-  const percentageOccupied = (occupiedSpots / TOTAL_SPOTS_IN_WAREHOUSE) * 100;
+  const percentageOccupied =
+    TOTAL_SPOTS_IN_WAREHOUSE > 0
+      ? (occupiedSpots / TOTAL_SPOTS_IN_WAREHOUSE) * 100
+      : 0;
 
   return (
-    <div className="p-4 w-full">
-      <div className="bg-white rounded-lg p-4 shadow-md">
-        <h2 className="text-lg font-semibold">Warehouse Occupancy</h2>
-        <p>Total Spots: {TOTAL_SPOTS_IN_WAREHOUSE}</p>
-        <p>Occupied Spots: {occupiedSpots}</p>
-        <p>Occupancy Percentage: {percentageOccupied.toFixed(2)}%</p>
-
-        {/* Progress Bar */}
-        <div className="relative pt-1">
-          <div className="flex mb-2 items-center justify-between">
-            <div>
-              <span className="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-teal-600 bg-teal-200">
-                Progress
-              </span>
-            </div>
-            <div className="text-right">
-              <span className="text-xs font-semibold inline-block text-teal-600">
-                {percentageOccupied.toFixed(2)}%
-              </span>
-            </div>
-          </div>
-          <div className="overflow-hidden h-2 mb-4 text-xs flex rounded bg-teal-200">
-            <div
-              style={{ width: `${percentageOccupied}%` }}
-              className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-teal-500"
-            ></div>
+    <div className="occupancy-panel">
+      <div className="panel-heading">
+        <div>
+          <span>Capacity</span>
+          <h2>Warehouse occupancy</h2>
+        </div>
+        <button type="button">View locations</button>
+      </div>
+      <div className="occupancy-content">
+        <div className="occupancy-ring" style={{ "--occupancy": `${percentageOccupied * 3.6}deg` }}>
+          <div>
+            <strong>{percentageOccupied.toFixed(0)}%</strong>
+            <small>occupied</small>
           </div>
         </div>
+        <div className="occupancy-zones">
+          <div><span>A · Ambient</span><strong>68%</strong></div>
+          <div><span>B · Chilled</span><strong>81%</strong></div>
+          <div><span>C · Staging</span><strong>54%</strong></div>
+          <div><span>D · Holds</span><strong>23%</strong></div>
+        </div>
       </div>
+      <footer className="occupancy-footer">
+        <span><strong>{occupiedSpots}</strong> occupied positions</span>
+        <span><strong>{TOTAL_SPOTS_IN_WAREHOUSE}</strong> total positions</span>
+      </footer>
     </div>
   );
 };

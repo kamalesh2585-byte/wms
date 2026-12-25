@@ -1,50 +1,26 @@
-import React from "react";
-import Timeline from "react-calendar-timeline";
-import "react-calendar-timeline/lib/Timeline.css";
-import moment from "moment";
-
 const ShippingTimeline = () => {
-  const groups = [
-    { id: 1, title: "Inbounds" },
-    { id: 2, title: "Outbounds" },
-  ];
-
-  const items = [
-    {
-      id: 1,
-      group: 1,
-      title: "Inbound #34",
-      start_time: moment(),
-      end_time: moment().add(2, "hour"),
-    },
-    {
-      id: 2,
-      group: 2,
-      title: "Outbound - Crete #44",
-      start_time: moment().add(-0.5, "hour"),
-      end_time: moment().add(4.5, "hour"),
-    },
-    {
-      id: 3,
-      group: 1,
-      title: "Inbound #37",
-      start_time: moment().add(4, "hour"),
-      end_time: moment().add(6, "hour"),
-    },
+  const appointments = [
+    { time: "08:30", title: "Outbound #44", lane: "Dock 4", status: "Loading" },
+    { time: "11:00", title: "Outbound #51", lane: "Dock 3", status: "Scheduled" },
+    { time: "15:30", title: "Outbound #58", lane: "Dock 6", status: "Scheduled" },
   ];
 
   return (
     <div className="p-4 rounded shadow-md mr-1">
-      <h2 className="text-lg font-semibold">Appointment Calendar</h2>
-      <Timeline
-        groups={groups}
-        items={items}
-        defaultTimeStart={moment().add(-6, "hour")}
-        defaultTimeEnd={moment().add(12, "hour")}
-        sidebarWidth={100}
-        lineHeight={43}
-        itemHeightRatio={0.75}
-      />
+      <h2 className="text-lg font-semibold">Shipment Schedule</h2>
+      <div className="mt-3 overflow-hidden border border-slate-200 bg-white">
+        {appointments.map((appointment) => (
+          <div
+            key={`${appointment.time}-${appointment.title}`}
+            className="grid grid-cols-[72px_1fr_120px_100px] items-center border-b border-slate-100 px-3 py-3 text-sm last:border-b-0"
+          >
+            <strong className="font-mono text-xs text-slate-500">{appointment.time}</strong>
+            <span>{appointment.title}</span>
+            <span className="text-slate-500">{appointment.lane}</span>
+            <span className="text-right text-xs font-semibold uppercase text-sky-700">{appointment.status}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

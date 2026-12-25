@@ -3,7 +3,7 @@ import { Dashboard } from "../components/Dashboard";
 
 export default function Home() {
   return (
-    <div className="flex flex-row  border-red-500 ">
+    <div className="w-full min-w-0">
       <Dashboard />
     </div>
   );

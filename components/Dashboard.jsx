@@ -2,7 +2,7 @@ import Toolbar from "./Toolbar";
 
 export const Dashboard = () => {
   return (
-    <div className="border-blue-300 ">
+    <div className="w-full min-w-0">
       <Toolbar />
     </div>
   );

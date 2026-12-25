@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../../supabase";
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "@clerk/nextjs";
 import InventoryToolbar from "./InventoryToolbar";
 import ItemModal from "./ItemModal";
 import DeleteConfirmationModal from "./ConfirmationModal";
